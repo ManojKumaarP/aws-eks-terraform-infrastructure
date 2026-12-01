@@ -1,18 +1,18 @@
-🚀 AWS EKS Infrastructure with Terraform
+# 🚀 AWS EKS Infrastructure with Terraform
 
 Building a strong foundation for Kubernetes on AWS through Infrastructure as Code.
 
-📌 Project Overview
+## 📌 Project Overview
 
 This project provisions an Amazon EKS cluster using Terraform, with a focus on understanding AWS networking, IAM, infrastructure dependencies and Kubernetes workloads.
 
 The goal was not just to create a Kubernetes cluster, but to understand the components working behind the scenes to make it operational.
 
-🏗️ Architecture
+## 🏗️ Architecture
 
-AWS EKS Architecture: docs/architecture/AWS-EKS-Terraform-Architecture-Diagram.png
+![AWS EKS Architecture](docs/architecture/eks-architecture.png)
 
-Architecture highlights:
+**Architecture highlights:**
 
 * AWS Region: Mumbai (`ap-south-1`)
 * Custom VPC across two Availability Zones.
@@ -23,10 +23,10 @@ Architecture highlights:
 * IAM roles and EKS access entries.
 * NGINX workload exposed through NodePort.
 
-🛠️ Technology Stack
------------------------------------------------
+## 🛠️ Technology Stack
+
 | Technology | Purpose                        |
------------------------------------------------
+| :--------- | :----------------------------- |
 | AWS VPC    | Network infrastructure         |
 | Amazon EKS | Managed Kubernetes             |
 | EC2        | Worker nodes                   |
@@ -35,11 +35,12 @@ Architecture highlights:
 | AWS CLI    | AWS administration             |
 | kubectl    | Kubernetes management          |
 | NGINX      | Test workload                  |
------------------------------------------------
 
-📂 Project Structure
+## 📂 Project Structure
 
+```text
 eks-terraform/
+│
 ├── README.md
 ├── main.tf
 ├── provider.tf
@@ -62,44 +63,72 @@ eks-terraform/
     ├── architecture/
     ├── screenshots/
     └── console-outputs/
+```
 
+## ⚙️ Deployment
 
-⚙️ Deployment
+**Prerequisites:**
 
-Prerequisites: AWS CLI, Terraform, kubectl and an AWS IAM identity with the required permissions.
+* AWS CLI
+* Terraform
+* kubectl
+* An AWS IAM identity with the required permissions
 
-# Initialize Terraform
+### 1. Initialize Terraform
+
+```bash
 terraform init
+```
 
-# Validate configuration
+### 2. Validate Configuration
+
+```bash
 terraform validate
+```
 
-# Review infrastructure changes
+### 3. Review Infrastructure Changes
+
+```bash
 terraform plan
+```
 
-# Provision infrastructure
+### 4. Provision Infrastructure
+
+```bash
 terraform apply
+```
 
+### 5. Configure Kubernetes Access
 
-Configure Kubernetes access:
-
+```bash
 aws eks update-kubeconfig \
   --region ap-south-1 \
   --name eks-terraform-cluster
+```
 
-🔍 Verification
-# Verify worker nodes
+## 🔍 Verification
+
+**Verify worker nodes:**
+
+```bash
 kubectl get nodes -o wide
+```
 
-# Check workloads
+**Check workloads:**
+
+```bash
 kubectl get pods -A
+```
 
-# Check services
+**Check services:**
+
+```bash
 kubectl get svc -A
+```
 
 NGINX was deployed as a Kubernetes workload and exposed using a NodePort Service on port `30080`.
 
-🧠 Key Learnings
+## 🧠 Key Learnings
 
 During this implementation, I gained practical experience with:
 
@@ -111,7 +140,7 @@ During this implementation, I gained practical experience with:
 
 One important takeaway: understanding why infrastructure components interact the way they do is more valuable than simply getting Terraform to apply successfully.
 
-⚠️ Limitations
+## ⚠️ Limitations
 
 This is a foundational learning project, not a production-ready platform.
 
@@ -123,8 +152,10 @@ Areas requiring further improvement include:
 * Centralized monitoring and logging.
 * Automated application delivery.
 
-📸 Project Evidence
+## 📸 Project Evidence
 
-Terraform execution outputs, AWS Console screenshots and Kubernetes verification evidence are available under [`docs/`](docs/).
+Terraform execution outputs, AWS Console screenshots and Kubernetes verification evidence are available under the [`docs/`](docs/) directory.
 
-💡 Engineering takeaway: A reliable Kubernetes platform starts with a strong foundation in networking, identity, compute and security.
+## 💡 Engineering Takeaway
+
+A reliable Kubernetes platform starts with a strong foundation in networking, identity, compute and security.
