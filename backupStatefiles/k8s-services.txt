@@ -1,0 +1,5 @@
+NAMESPACE     NAME                        TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                  AGE
+default       kubernetes                  ClusterIP   172.20.0.1       <none>        443/TCP                  4h14m
+default       nginx-svc                   NodePort    172.20.103.6     <none>        80:30080/TCP             158m
+kube-system   eks-extension-metrics-api   ClusterIP   172.20.181.184   <none>        443/TCP                  4h14m
+kube-system   kube-dns                    ClusterIP   172.20.0.10      <none>        53/UDP,53/TCP,9153/TCP   4h12m

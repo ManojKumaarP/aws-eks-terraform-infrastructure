@@ -1,0 +1,3 @@
+NAMESPACE     NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+default       nginx     2/2     2            2           158m
+kube-system   coredns   2/2     2            2           4h12m

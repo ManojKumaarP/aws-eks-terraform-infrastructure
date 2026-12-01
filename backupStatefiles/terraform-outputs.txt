@@ -1,0 +1,24 @@
+availability_zone = tolist([
+  "ap-south-1a",
+  "ap-south-1b",
+])
+eks-cluster-access = "eks-terraform-cluster"
+eks_cluster_endpoint = "https://1F28072EBA4729CBD1626E58426CFF46.gr7.ap-south-1.eks.amazonaws.com"
+eks_cluster_name = "eks-terraform-cluster"
+eks_cluster_role_arn = "arn:aws:iam::877326605500:role/eks-terraform-cluster-role"
+eks_cluster_version = "1.37"
+eks_node_group_name = "eks-terraform-node-group"
+eks_node_group_status = "ACTIVE"
+eks_node_role_arn = "arn:aws:iam::877326605500:role/eks-terraform-node-role"
+nat_gateway_ids = [
+  "nat-0469a181e4933400e",
+]
+private_subnet_ids = [
+  "subnet-0dd13e33173111bdd",
+  "subnet-0bd47f59638b2c5ca",
+]
+public_subnet_ids = [
+  "subnet-02bddefc2b5376153",
+  "subnet-0d9d2fde1d8b7cd6c",
+]
+vpc_id = "vpc-0bb69f80226f73f82"

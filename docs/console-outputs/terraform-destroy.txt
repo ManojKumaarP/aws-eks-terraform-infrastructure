@@ -1,0 +1,956 @@
+module.eks_infrastructure.data.aws_iam_policy_document.eks_cluster_assume_role: Reading...
+module.eks_infrastructure.data.aws_iam_policy_document.eks_node_assume_role: Reading...
+module.eks_infrastructure.data.aws_availability_zones.available: Reading...
+module.eks_infrastructure.aws_eip.nat[0]: Refreshing state... [id=eipalloc-0e32a5ea443742a0e]
+module.eks_infrastructure.aws_vpc.main: Refreshing state... [id=vpc-082ed3c8c34477c87]
+module.eks_infrastructure.data.aws_iam_policy_document.eks_cluster_assume_role: Read complete after 0s [id=3552664922]
+module.eks_infrastructure.data.aws_iam_policy_document.eks_node_assume_role: Read complete after 0s [id=2851119427]
+module.eks_infrastructure.aws_iam_role.eks_node: Refreshing state... [id=eks-terraform-node-role]
+module.eks_infrastructure.aws_iam_role.eks_cluster: Refreshing state... [id=eks-terraform-cluster-role]
+module.eks_infrastructure.data.aws_availability_zones.available: Read complete after 0s [id=ap-south-1]
+module.eks_infrastructure.aws_route_table.private[1]: Refreshing state... [id=rtb-0be941ef3701c4e50]
+module.eks_infrastructure.aws_subnet.public[1]: Refreshing state... [id=subnet-096239ee7a7808756]
+module.eks_infrastructure.aws_subnet.private[0]: Refreshing state... [id=subnet-0f23803e008fbfc9c]
+module.eks_infrastructure.aws_subnet.public[0]: Refreshing state... [id=subnet-020f44e5660478f8e]
+module.eks_infrastructure.aws_subnet.private[1]: Refreshing state... [id=subnet-0cd4322c1ec75d148]
+module.eks_infrastructure.aws_internet_gateway.main: Refreshing state... [id=igw-0ede30881b6af230e]
+module.eks_infrastructure.aws_route_table.private[0]: Refreshing state... [id=rtb-0ab70e07bfeeab350]
+module.eks_infrastructure.aws_route_table.public: Refreshing state... [id=rtb-0e0ea4c678514633d]
+module.eks_infrastructure.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0bf7348185f793386]
+module.eks_infrastructure.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-0fb745bee45849269]
+module.eks_infrastructure.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-000dc1f5092df97c3]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Refreshing state... [id=nat-06e1880ff2ea45525]
+module.eks_infrastructure.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-03d87368db6270b38]
+module.eks_infrastructure.aws_route.private_nat[0]: Refreshing state... [id=r-rtb-0ab70e07bfeeab3501080289494]
+module.eks_infrastructure.aws_route.private_nat[1]: Refreshing state... [id=r-rtb-0be941ef3701c4e501080289494]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cluster_policy: Refreshing state... [id=eks-terraform-cluster-role/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_ecr_policy: Refreshing state... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cni_policy: Refreshing state... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_worker_node_policy: Refreshing state... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.eks_infrastructure.aws_eks_cluster.main: Refreshing state... [id=eks-terraform-cluster]
+module.eks_infrastructure.aws_eks_access_entry.kops_admin: Refreshing state... [id=eks-terraform-cluster:arn:aws:iam::877326605500:user/kops-admin]
+module.eks_infrastructure.aws_eks_node_group.main: Refreshing state... [id=eks-terraform-cluster:eks-terraform-node-group]
+module.eks_infrastructure.aws_eks_access_policy_association.kops_admin: Refreshing state... [id=eks-terraform-cluster#arn:aws:iam::877326605500:user/kops-admin#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.eks_infrastructure.aws_eip.nat[0] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-0e32a5ea443742a0e" -> null
+      - arn                      = "arn:aws:ec2:ap-south-1:877326605500:elastic-ip/eipalloc-0e32a5ea443742a0e" -> null
+      - association_id           = "eipassoc-097efe56235d39c48" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0e32a5ea443742a0e" -> null
+      - network_border_group     = "ap-south-1" -> null
+      - network_interface        = "eni-08177f3e3c6f2c33f" -> null
+      - private_dns              = "ip-10-100-1-154.ap-south-1.compute.internal" -> null
+      - private_ip               = "10.100.1.154" -> null
+      - public_dns               = "ec2-15-252-105-142.ap-south-1.compute.amazonaws.com" -> null
+      - public_ip                = "15.252.105.142" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "ap-south-1" -> null
+      - tags                     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-nat-eip"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all                 = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-nat-eip"
+          - "Project"     = "eks-terraform"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_eks_access_entry.kops_admin will be destroyed
+  - resource "aws_eks_access_entry" "kops_admin" {
+      - access_entry_arn  = "arn:aws:eks:ap-south-1:877326605500:access-entry/eks-terraform-cluster/user/877326605500/kops-admin/96d1186b-aa1e-7c47-7df2-2d1875d8478a" -> null
+      - cluster_name      = "eks-terraform-cluster" -> null
+      - created_at        = "2026-12-01T09:02:28Z" -> null
+      - id                = "eks-terraform-cluster:arn:aws:iam::877326605500:user/kops-admin" -> null
+      - kubernetes_groups = [] -> null
+      - modified_at       = "2026-12-01T09:02:28Z" -> null
+      - principal_arn     = "arn:aws:iam::877326605500:user/kops-admin" -> null
+      - region            = "ap-south-1" -> null
+      - tags              = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all          = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - type              = "STANDARD" -> null
+      - user_name         = "arn:aws:iam::877326605500:user/kops-admin" -> null
+    }
+
+  # module.eks_infrastructure.aws_eks_access_policy_association.kops_admin will be destroyed
+  - resource "aws_eks_access_policy_association" "kops_admin" {
+      - associated_at = "2026-12-01 09:02:28.607 +0000 UTC" -> null
+      - cluster_name  = "eks-terraform-cluster" -> null
+      - id            = "eks-terraform-cluster#arn:aws:iam::877326605500:user/kops-admin#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy" -> null
+      - modified_at   = "2026-12-01 09:02:28.607 +0000 UTC" -> null
+      - policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy" -> null
+      - principal_arn = "arn:aws:iam::877326605500:user/kops-admin" -> null
+      - region        = "ap-south-1" -> null
+
+      - access_scope {
+          - namespaces = [] -> null
+          - type       = "cluster" -> null
+        }
+    }
+
+  # module.eks_infrastructure.aws_eks_cluster.main will be destroyed
+  - resource "aws_eks_cluster" "main" {
+      - arn                           = "arn:aws:eks:ap-south-1:877326605500:cluster/eks-terraform-cluster" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNVENDQWhtZ0F3SUJBZ0lRUno0QkJ6Mzc5U2xJaHVLM1ZaaE1oVEFOQmdrcWhraUc5dzBCQVFzRkFEQW4KTVJBd0RnWURWUVFLRXdkQlYxTWdSVXRUTVJNd0VRWURWUVFERXdwcmRXSmxjbTVsZEdWek1CNFhEVEkyTVRJdwpNVEE0TlRRME1Wb1hEVE14TVRFek1EQTROVFEwTVZvd0p6RVFNQTRHQTFVRUNoTUhRVmRUSUVWTFV6RVRNQkVHCkExVUVBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQU5sbjFWTDVNOHZxc0x4eTNwSUxsSStpTFZEQ1BBc2xKRzlSSHJGdzIwak4rNXlUZFVsMmFDc2xxaVRLRFVOawpNL2FZZW45dTNLZ3RmWWJnZVJhb1lGdnhQWUl1aWpVTHVMaDNrRnBQMXNzMHhzMTZ3aVhiMUx3SXBrTUp5S2lGCnFBbmZjc3ZkRFlZZlJQdk1vYUdPamRBL3dtOTluRThaQ1V4UTJFYXdQNEY4dUFpQVFnRlIrSjQrcVlQMXpBTTkKQzBBQkdxOU1td2svaW1wVnE3d3BRMlZLalJONHk3aVI4QmY2eXdCTEpGWEY4TFBMQ1poUGE0ZFhCNjhtaW9sTgpIYkNTWVlabjh5cTVpVi9rUmg4YmovYmFmSkZ6RmhESE5LM2VoaC9DMUdoN05UZFB5RzBwdWNHYzhjdzBlSUpRCmZQaDRTclVwdTRXWnNsN200WXhxUTFFQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWQKRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZDTU5SMk9pN2s1aUQ4bm85b3Z4Ym1ncWJUVzZNQlVHQTFVZApFUVFPTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBSzVETkkzVTVaYjJISUtoCmtnUm5XbGVLZzAvcE5IWUhuc2d2Uzd2R0pHSE03YTZMdXdtb25pNEpObUdFRHArYlFQcC92dlB3eEZUa0NpU2UKbHFNQnNPNzVqOWROWWhpUTgrWGcwM3ZEUG1ONTR5RC8wSDhBS0xRc3ZrVG0rV2FKcHMxM3dwc3dKdEdJdDVLMgplelg2UmxYN2hZMG1paHNoQzcwRkNuWlpLSHh1eWRoYmloNS9yNEEzdTdsQmRiZ1FEdi8rZVNaWGs2TmtUTmV4CjlkY05GS2JmOEJibEJkM2oreExrMHdFZmZkdVpweDkzUUErK2RSd0N6Yk1ocnZMc0NBYWl5bFg1VlprK3VYUEQKUVBIWjV0MDFPcnVycitsM0luR3pyejVsQ1lhZ0U0VGhIMUFFZDlYZFRXUy8rdjAwYmtSOXY1Mmt3UStrekxsYQpTUkJFS05ZPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-01T08:54:33Z" -> null
+      - deletion_protection           = false -> null
+      - enabled_cluster_log_types     = [] -> null
+      - endpoint                      = "https://D9286E3750FE2040FECBF5599FD5594B.gr7.ap-south-1.eks.amazonaws.com" -> null
+      - id                            = "eks-terraform-cluster" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-south-1.amazonaws.com/id/D9286E3750FE2040FECBF5599FD5594B"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "eks-terraform-cluster" -> null
+      - platform_version              = "eks.9" -> null
+      - region                        = "ap-south-1" -> null
+      - role_arn                      = "arn:aws:iam::877326605500:role/eks-terraform-cluster-role" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-cluster"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all                      = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-cluster"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - version                       = "1.37" -> null
+
+      - access_config {
+          - authentication_mode                         = "API_AND_CONFIG_MAP" -> null
+          - bootstrap_cluster_creator_admin_permissions = false -> null
+        }
+
+      - compute_config {
+          - enabled       = false -> null
+          - node_pools    = [] -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - control_plane_scaling_config {
+          - tier = "standard" -> null
+        }
+
+      - kube_api_server_config {
+          - event_ttl = "60m" -> null
+
+          - service_node_port_range {
+              - max_port = 32767 -> null
+              - min_port = 30000 -> null
+            }
+        }
+
+      - kube_controller_manager_config {
+          - horizontal_pod_autoscaler_controller_config {
+              - horizontal_pod_autoscaler_sync_period = "15s" -> null
+            }
+          - pod_gc_controller_config {
+              - terminated_pod_gc_threshold = 12500 -> null
+            }
+        }
+
+      - kube_scheduler_config {
+          - node_resources_fit {
+              - scoring_strategy {
+                  - type = "LeastAllocated" -> null
+
+                  - resource {
+                      - name   = "cpu" -> null
+                      - weight = 1 -> null
+                    }
+                  - resource {
+                      - name   = "memory" -> null
+                      - weight = 1 -> null
+                    }
+                }
+            }
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - storage_config {
+          - block_storage {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-065f1353353882f74" -> null
+          - control_plane_egress_mode = "AWS_MANAGED" -> null
+          - endpoint_private_access   = true -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-0cd4322c1ec75d148",
+              - "subnet-0f23803e008fbfc9c",
+            ] -> null
+          - vpc_id                    = "vpc-082ed3c8c34477c87" -> null
+        }
+    }
+
+  # module.eks_infrastructure.aws_eks_node_group.main will be destroyed
+  - resource "aws_eks_node_group" "main" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-south-1:877326605500:nodegroup/eks-terraform-cluster/eks-terraform-node-group/9ad1186b-aa1d-6eae-b0e6-13d3a0c65ddb" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "eks-terraform-cluster" -> null
+      - disk_size              = 20 -> null
+      - id                     = "eks-terraform-cluster:eks-terraform-node-group" -> null
+      - instance_types         = [
+          - "t3.medium",
+        ] -> null
+      - labels                 = {} -> null
+      - node_group_name        = "eks-terraform-node-group" -> null
+      - node_role_arn          = "arn:aws:iam::877326605500:role/eks-terraform-node-role" -> null
+      - region                 = "ap-south-1" -> null
+      - release_version        = "1.37.1-20261119" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-eks-terraform-node-group-9ad1186b-aa1d-6eae-b0e6-13d3a0c65ddb"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-0cd4322c1ec75d148",
+          - "subnet-0f23803e008fbfc9c",
+        ] -> null
+      - tags                   = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-node-group"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-node-group"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - version                = "1.37" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 2 -> null
+          - max_size     = 2 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.eks_infrastructure.aws_iam_role.eks_cluster will be destroyed
+  - resource "aws_iam_role" "eks_cluster" {
+      - arn                   = "arn:aws:iam::877326605500:role/eks-terraform-cluster-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-01T08:54:26Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-terraform-cluster-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-terraform-cluster-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-cluster-role"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all              = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-cluster-role"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - unique_id             = "AROA4YRF5TS6K7LHLBL4G" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_iam_role.eks_node will be destroyed
+  - resource "aws_iam_role" "eks_node" {
+      - arn                   = "arn:aws:iam::877326605500:role/eks-terraform-node-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-01T08:54:26Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "eks-terraform-node-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "eks-terraform-node-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-node-role"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all              = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-node-role"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - unique_id             = "AROA4YRF5TS6N5TN25JM6" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cluster_policy will be destroyed
+  - resource "aws_iam_role_policy_attachment" "eks_cluster_policy" {
+      - id         = "eks-terraform-cluster-role/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "eks-terraform-cluster-role" -> null
+    }
+
+  # module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cni_policy will be destroyed
+  - resource "aws_iam_role_policy_attachment" "eks_cni_policy" {
+      - id         = "eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "eks-terraform-node-role" -> null
+    }
+
+  # module.eks_infrastructure.aws_iam_role_policy_attachment.eks_ecr_policy will be destroyed
+  - resource "aws_iam_role_policy_attachment" "eks_ecr_policy" {
+      - id         = "eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly" -> null
+      - role       = "eks-terraform-node-role" -> null
+    }
+
+  # module.eks_infrastructure.aws_iam_role_policy_attachment.eks_worker_node_policy will be destroyed
+  - resource "aws_iam_role_policy_attachment" "eks_worker_node_policy" {
+      - id         = "eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "eks-terraform-node-role" -> null
+    }
+
+  # module.eks_infrastructure.aws_internet_gateway.main will be destroyed
+  - resource "aws_internet_gateway" "main" {
+      - arn      = "arn:aws:ec2:ap-south-1:877326605500:internet-gateway/igw-0ede30881b6af230e" -> null
+      - id       = "igw-0ede30881b6af230e" -> null
+      - owner_id = "877326605500" -> null
+      - region   = "ap-south-1" -> null
+      - tags     = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-igw"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-igw"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - vpc_id   = "vpc-082ed3c8c34477c87" -> null
+    }
+
+  # module.eks_infrastructure.aws_nat_gateway.main[0] will be destroyed
+  - resource "aws_nat_gateway" "main" {
+      - allocation_id                      = "eipalloc-0e32a5ea443742a0e" -> null
+      - association_id                     = "eipassoc-097efe56235d39c48" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-06e1880ff2ea45525" -> null
+      - network_interface_id               = "eni-08177f3e3c6f2c33f" -> null
+      - private_ip                         = "10.100.1.154" -> null
+      - public_ip                          = "15.252.105.142" -> null
+      - region                             = "ap-south-1" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-020f44e5660478f8e" -> null
+      - tags                               = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-nat"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all                           = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-nat"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - vpc_id                             = "vpc-082ed3c8c34477c87" -> null
+    }
+
+  # module.eks_infrastructure.aws_route.private_nat[0] will be destroyed
+  - resource "aws_route" "private_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0ab70e07bfeeab3501080289494" -> null
+      - nat_gateway_id              = "nat-06e1880ff2ea45525" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "ap-south-1" -> null
+      - route_table_id              = "rtb-0ab70e07bfeeab350" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_route.private_nat[1] will be destroyed
+  - resource "aws_route" "private_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0be941ef3701c4e501080289494" -> null
+      - nat_gateway_id              = "nat-06e1880ff2ea45525" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "ap-south-1" -> null
+      - route_table_id              = "rtb-0be941ef3701c4e50" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:ap-south-1:877326605500:route-table/rtb-0ab70e07bfeeab350" -> null
+      - id               = "rtb-0ab70e07bfeeab350" -> null
+      - owner_id         = "877326605500" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-south-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-06e1880ff2ea45525"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-private-rt-1"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-private-rt-1"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - vpc_id           = "vpc-082ed3c8c34477c87" -> null
+    }
+
+  # module.eks_infrastructure.aws_route_table.private[1] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:ap-south-1:877326605500:route-table/rtb-0be941ef3701c4e50" -> null
+      - id               = "rtb-0be941ef3701c4e50" -> null
+      - owner_id         = "877326605500" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-south-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-06e1880ff2ea45525"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-private-rt-2"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-private-rt-2"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - vpc_id           = "vpc-082ed3c8c34477c87" -> null
+    }
+
+  # module.eks_infrastructure.aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-south-1:877326605500:route-table/rtb-0e0ea4c678514633d" -> null
+      - id               = "rtb-0e0ea4c678514633d" -> null
+      - owner_id         = "877326605500" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-south-1" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0ede30881b6af230e"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-pubfc-rt"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all         = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-pubfc-rt"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - vpc_id           = "vpc-082ed3c8c34477c87" -> null
+    }
+
+  # module.eks_infrastructure.aws_route_table_association.private[0] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0bf7348185f793386" -> null
+      - region         = "ap-south-1" -> null
+      - route_table_id = "rtb-0ab70e07bfeeab350" -> null
+      - subnet_id      = "subnet-0f23803e008fbfc9c" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.eks_infrastructure.aws_route_table_association.private[1] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0fb745bee45849269" -> null
+      - region         = "ap-south-1" -> null
+      - route_table_id = "rtb-0be941ef3701c4e50" -> null
+      - subnet_id      = "subnet-0cd4322c1ec75d148" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.eks_infrastructure.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-000dc1f5092df97c3" -> null
+      - region         = "ap-south-1" -> null
+      - route_table_id = "rtb-0e0ea4c678514633d" -> null
+      - subnet_id      = "subnet-020f44e5660478f8e" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.eks_infrastructure.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-03d87368db6270b38" -> null
+      - region         = "ap-south-1" -> null
+      - route_table_id = "rtb-0e0ea4c678514633d" -> null
+      - subnet_id      = "subnet-096239ee7a7808756" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.eks_infrastructure.aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-south-1:877326605500:subnet/subnet-0f23803e008fbfc9c" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-south-1a" -> null
+      - availability_zone_id                           = "aps1-az1" -> null
+      - cidr_block                                     = "10.100.11.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f23803e008fbfc9c" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "877326605500" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-south-1" -> null
+      - tags                                           = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-private-1"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-private-1"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - vpc_id                                         = "vpc-082ed3c8c34477c87" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-south-1:877326605500:subnet/subnet-0cd4322c1ec75d148" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-south-1b" -> null
+      - availability_zone_id                           = "aps1-az3" -> null
+      - cidr_block                                     = "10.100.12.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0cd4322c1ec75d148" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "877326605500" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-south-1" -> null
+      - tags                                           = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-private-2"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-private-2"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - vpc_id                                         = "vpc-082ed3c8c34477c87" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-south-1:877326605500:subnet/subnet-020f44e5660478f8e" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-south-1a" -> null
+      - availability_zone_id                           = "aps1-az1" -> null
+      - cidr_block                                     = "10.100.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-020f44e5660478f8e" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "877326605500" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-south-1" -> null
+      - tags                                           = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-public-1"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-public-1"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - vpc_id                                         = "vpc-082ed3c8c34477c87" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-south-1:877326605500:subnet/subnet-096239ee7a7808756" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-south-1b" -> null
+      - availability_zone_id                           = "aps1-az3" -> null
+      - cidr_block                                     = "10.100.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-096239ee7a7808756" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "877326605500" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-south-1" -> null
+      - tags                                           = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-public-2"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Environment"                         = "dev"
+          - "ManagedBy"                           = "Terraform"
+          - "Name"                                = "eks-terraform-public-2"
+          - "Project"                             = "eks-terraform"
+          - "kubernetes.io/cluster/eks-terraform" = "shared"
+          - "kubernetes.io/role/elb"              = "1"
+        } -> null
+      - vpc_id                                         = "vpc-082ed3c8c34477c87" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.eks_infrastructure.aws_vpc.main will be destroyed
+  - resource "aws_vpc" "main" {
+      - arn                                  = "arn:aws:ec2:ap-south-1:877326605500:vpc/vpc-082ed3c8c34477c87" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.100.0.0/16" -> null
+      - default_network_acl_id               = "acl-09b9dd05dd1eaa001" -> null
+      - default_route_table_id               = "rtb-01954306aac4e5a70" -> null
+      - default_security_group_id            = "sg-06b28c7691fa3be47" -> null
+      - dhcp_options_id                      = "dopt-0e72a8be439596ab1" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-082ed3c8c34477c87" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-01954306aac4e5a70" -> null
+      - owner_id                             = "877326605500" -> null
+      - region                               = "ap-south-1" -> null
+      - tags                                 = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-vpc"
+          - "Project"     = "eks-terraform"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "dev"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "eks-terraform-vpc"
+          - "Project"     = "eks-terraform"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 27 to destroy.
+
+Changes to Outputs:
+  - availability_zone     = [
+      - "ap-south-1a",
+      - "ap-south-1b",
+    ] -> null
+  - eks-cluster-access    = "eks-terraform-cluster" -> null
+  - eks_cluster_endpoint  = "https://D9286E3750FE2040FECBF5599FD5594B.gr7.ap-south-1.eks.amazonaws.com" -> null
+  - eks_cluster_name      = "eks-terraform-cluster" -> null
+  - eks_cluster_role_arn  = "arn:aws:iam::877326605500:role/eks-terraform-cluster-role" -> null
+  - eks_cluster_version   = "1.37" -> null
+  - eks_node_group_name   = "eks-terraform-node-group" -> null
+  - eks_node_group_status = "ACTIVE" -> null
+  - eks_node_role_arn     = "arn:aws:iam::877326605500:role/eks-terraform-node-role" -> null
+  - nat_gateway_ids       = [
+      - "nat-06e1880ff2ea45525",
+    ] -> null
+  - private_subnet_ids    = [
+      - "subnet-0f23803e008fbfc9c",
+      - "subnet-0cd4322c1ec75d148",
+    ] -> null
+  - public_subnet_ids     = [
+      - "subnet-020f44e5660478f8e",
+      - "subnet-096239ee7a7808756",
+    ] -> null
+  - vpc_id                = "vpc-082ed3c8c34477c87" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: 
+module.eks_infrastructure.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-0fb745bee45849269]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_worker_node_policy: Destroying... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy]
+module.eks_infrastructure.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-0bf7348185f793386]
+module.eks_infrastructure.aws_route.private_nat[0]: Destroying... [id=r-rtb-0ab70e07bfeeab3501080289494]
+module.eks_infrastructure.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-000dc1f5092df97c3]
+module.eks_infrastructure.aws_eks_access_policy_association.kops_admin: Destroying... [id=eks-terraform-cluster#arn:aws:iam::877326605500:user/kops-admin#arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy]
+module.eks_infrastructure.aws_route.private_nat[1]: Destroying... [id=r-rtb-0be941ef3701c4e501080289494]
+module.eks_infrastructure.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-03d87368db6270b38]
+module.eks_infrastructure.aws_eks_node_group.main: Destroying... [id=eks-terraform-cluster:eks-terraform-node-group]
+module.eks_infrastructure.aws_route_table_association.private[0]: Destruction complete after 0s
+module.eks_infrastructure.aws_route_table_association.private[1]: Destruction complete after 1s
+module.eks_infrastructure.aws_route_table_association.public[0]: Destruction complete after 1s
+module.eks_infrastructure.aws_route_table_association.public[1]: Destruction complete after 1s
+module.eks_infrastructure.aws_eks_access_policy_association.kops_admin: Destruction complete after 1s
+module.eks_infrastructure.aws_route_table.public: Destroying... [id=rtb-0e0ea4c678514633d]
+module.eks_infrastructure.aws_eks_access_entry.kops_admin: Destroying... [id=eks-terraform-cluster:arn:aws:iam::877326605500:user/kops-admin]
+module.eks_infrastructure.aws_route.private_nat[0]: Destruction complete after 1s
+module.eks_infrastructure.aws_route.private_nat[1]: Destruction complete after 1s
+module.eks_infrastructure.aws_route_table.private[1]: Destroying... [id=rtb-0be941ef3701c4e50]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Destroying... [id=nat-06e1880ff2ea45525]
+module.eks_infrastructure.aws_route_table.private[0]: Destroying... [id=rtb-0ab70e07bfeeab350]
+module.eks_infrastructure.aws_eks_access_entry.kops_admin: Destruction complete after 0s
+module.eks_infrastructure.aws_route_table.public: Destruction complete after 0s
+module.eks_infrastructure.aws_route_table.private[1]: Destruction complete after 0s
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_worker_node_policy: Destruction complete after 1s
+module.eks_infrastructure.aws_route_table.private[0]: Destruction complete after 0s
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 00m10s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 00m10s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 00m22s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 00m22s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 00m32s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 00m32s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 00m42s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 00m42s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 00m54s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 00m53s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m04s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 01m03s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m14s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 01m13s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m26s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 01m25s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m36s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Still destroying... [id=nat-06e1880ff2ea45525, 01m35s elapsed]
+module.eks_infrastructure.aws_nat_gateway.main[0]: Destruction complete after 1m36s
+module.eks_infrastructure.aws_eip.nat[0]: Destroying... [id=eipalloc-0e32a5ea443742a0e]
+module.eks_infrastructure.aws_internet_gateway.main: Destroying... [id=igw-0ede30881b6af230e]
+module.eks_infrastructure.aws_subnet.public[1]: Destroying... [id=subnet-096239ee7a7808756]
+module.eks_infrastructure.aws_subnet.public[0]: Destroying... [id=subnet-020f44e5660478f8e]
+module.eks_infrastructure.aws_subnet.public[1]: Destruction complete after 1s
+module.eks_infrastructure.aws_subnet.public[0]: Destruction complete after 1s
+module.eks_infrastructure.aws_internet_gateway.main: Destruction complete after 1s
+module.eks_infrastructure.aws_eip.nat[0]: Destruction complete after 1s
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m46s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 01m56s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 02m08s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 02m18s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 02m28s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 02m40s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 02m50s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m00s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m13s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m23s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m33s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m45s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 03m55s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 04m05s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 04m15s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 04m27s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 04m37s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 04m47s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m00s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m10s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m20s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m32s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m42s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 05m52s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m04s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m14s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m24s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m36s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m46s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 06m56s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 07m06s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 07m18s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 07m28s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 07m38s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 07m51s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 08m01s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Still destroying... [id=eks-terraform-cluster:eks-terraform-node-group, 08m11s elapsed]
+module.eks_infrastructure.aws_eks_node_group.main: Destruction complete after 8m13s
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_ecr_policy: Destroying... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPullOnly]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cni_policy: Destroying... [id=eks-terraform-node-role/arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy]
+module.eks_infrastructure.aws_eks_cluster.main: Destroying... [id=eks-terraform-cluster]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cni_policy: Destruction complete after 1s
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_ecr_policy: Destruction complete after 1s
+module.eks_infrastructure.aws_iam_role.eks_node: Destroying... [id=eks-terraform-node-role]
+module.eks_infrastructure.aws_iam_role.eks_node: Destruction complete after 1s
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 00m12s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 00m22s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 00m32s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 00m45s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 00m55s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m05s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m17s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m27s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m37s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m47s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 01m59s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 02m09s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 02m19s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 02m31s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 02m41s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Still destroying... [id=eks-terraform-cluster, 02m51s elapsed]
+module.eks_infrastructure.aws_eks_cluster.main: Destruction complete after 2m52s
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cluster_policy: Destroying... [id=eks-terraform-cluster-role/arn:aws:iam::aws:policy/AmazonEKSClusterPolicy]
+module.eks_infrastructure.aws_subnet.private[1]: Destroying... [id=subnet-0cd4322c1ec75d148]
+module.eks_infrastructure.aws_subnet.private[0]: Destroying... [id=subnet-0f23803e008fbfc9c]
+module.eks_infrastructure.aws_subnet.private[0]: Destruction complete after 1s
+module.eks_infrastructure.aws_subnet.private[1]: Destruction complete after 1s
+module.eks_infrastructure.aws_vpc.main: Destroying... [id=vpc-082ed3c8c34477c87]
+module.eks_infrastructure.aws_iam_role_policy_attachment.eks_cluster_policy: Destruction complete after 1s
+module.eks_infrastructure.aws_iam_role.eks_cluster: Destroying... [id=eks-terraform-cluster-role]
+module.eks_infrastructure.aws_vpc.main: Destruction complete after 1s
+module.eks_infrastructure.aws_iam_role.eks_cluster: Destruction complete after 1s
+
+Destroy complete! Resources: 27 destroyed.
