@@ -10,7 +10,7 @@ The goal was not just to create a Kubernetes cluster, but to understand the comp
 
 ## 🏗️ Architecture
 
-![AWS EKS Architecture](docs/architecture/eks-architecture.png)
+![AWS EKS Architecture](docs/architecture/AWS-EKS-Terraform-Architecture-Diagram.png)
 
 **Architecture highlights:**
 
